@@ -8,16 +8,15 @@ services:
     networks:
       - proxy
     environment:
-      # Replace with your own GTM container ID
-      - CONTAINER_CONFIG=aXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX==
+      - CONTAINER_CONFIG=${CONTAINER_CONFIG}
       - RUN_AS_PREVIEW_SERVER=false
-      - PREVIEW_SERVER_URL=https://gtmp.example.com
+      - PREVIEW_SERVER_URL=https://${PREVIEW_HOST}
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.gtm.rule=Host(`gtm.example.com`)"
-      - "traefik.http.routers.gtm.entrypoints=websecure"
-      - "traefik.http.routers.gtm.tls.certresolver=le"
-      - "traefik.http.services.gtm.loadbalancer.server.port=8080"
+      - "traefik.http.routers.${PROJECTNAME}-gtm.rule=Host(`${HOST}`)"
+      - "traefik.http.routers.${PROJECTNAME}-gtm.entrypoints=websecure"
+      - "traefik.http.routers.${PROJECTNAME}-gtm.tls.certresolver=le"
+      - "traefik.http.services.${PROJECTNAME}-gtm.loadbalancer.server.port=8080"
 
   gtmp:
     image: "gcr.io/cloud-tagging-10302018/gtm-cloud-image:stable"
@@ -25,15 +24,14 @@ services:
     networks:
       - proxy
     environment:
-      # Replace with your own GTM container ID
-      - CONTAINER_CONFIG=aXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX==
+      - CONTAINER_CONFIG=${CONTAINER_CONFIG}
       - RUN_AS_PREVIEW_SERVER=true
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.gtmp.rule=Host(`gtmp.example.com`)"
-      - "traefik.http.routers.gtmp.entrypoints=websecure"
-      - "traefik.http.routers.gtmp.tls.certresolver=le"
-      - "traefik.http.services.gtmp.loadbalancer.server.port=8080"
+      - "traefik.http.routers.${PROJECTNAME}-gtmp.rule=Host(`${PREVIEW_HOST}`)"
+      - "traefik.http.routers.${PROJECTNAME}-gtmp.entrypoints=websecure"
+      - "traefik.http.routers.${PROJECTNAME}-gtmp.tls.certresolver=le"
+      - "traefik.http.services.${PROJECTNAME}-gtmp.loadbalancer.server.port=8080"
 
 networks:
   proxy:
